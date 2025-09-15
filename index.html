@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah & Michael - Our Wedding</title>
+    <meta name="description" content="Join us in celebrating our special day. Find all the details about our wedding, RSVP, and more.">
+    <meta property="og:title" content="Sarah & Michael - Our Wedding">
+    <meta property="og:description" content="Join us in celebrating our special day">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#F7E7E7',
+                        champagne: '#F7E7CE',
+                        sage: '#9CAF88',
+                        dustyrose: '#D4A5A5',
+                        cream: '#FFF8F0'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(247, 231, 231, 0.9), rgba(247, 231, 206, 0.9));
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #D4A5A5, transparent);
+            height: 1px;
+            width: 100px;
+            margin: 2rem auto;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans bg-cream">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="font-serif text-2xl text-dustyrose font-bold">S & M</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-dustyrose transition-colors">Home</a>
+                    <a href="#story" class="text-gray-700 hover:text-dustyrose transition-colors">Our Story</a>
+                    <a href="#details" class="text-gray-700 hover:text-dustyrose transition-colors">Details</a>
+                    <a href="#rsvp" class="text-gray-700 hover:text-dustyrose transition-colors">RSVP</a>
+                    <a href="#registry" class="text-gray-700 hover:text-dustyrose transition-colors">Registry</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-dustyrose transition-colors">Gallery</a>
+                    <a href="#contact" class="text-gray-700 hover:text-dustyrose transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-dustyrose">Home</a>
+                <a href="#story" class="block py-2 text-gray-700 hover:text-dustyrose">Our Story</a>
+                <a href="#details" class="block py-2 text-gray-700 hover:text-dustyrose">Details</a>
+                <a href="#rsvp" class="block py-2 text-gray-700 hover:text-dustyrose">RSVP</a>
+                <a href="#registry" class="block py-2 text-gray-700 hover:text-dustyrose">Registry</a>
+                <a href="#gallery" class="block py-2 text-gray-700 hover:text-dustyrose">Gallery</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-dustyrose">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center hero-bg pt-16">
+        <div class="text-center fade-in">
+            <h1 class="font-serif text-6xl md:text-8xl text-gray-800 mb-4">Sarah & Michael</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mb-8">are getting married!</p>
+            <div class="section-divider"></div>
+            <p class="text-lg md:text-xl text-gray-700 mb-8">October 15, 2025 • Rosewood Manor</p>
+            <a href="#details" class="inline-block bg-dustyrose text-white px-8 py-3 rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                View Details
+            </a>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl md:text-5xl text-center text-gray-800 mb-12 fade-in">Our Story</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Sarah and Michael together" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="font-serif text-2xl text-dustyrose mb-4">How We Met</h3>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            It was a rainy Tuesday morning at the local coffee shop when our eyes first met. Sarah was reading her favorite novel, 
+                            and Michael was working on his laptop. A simple "Is this seat taken?" led to hours of conversation and the beginning 
+                            of our beautiful journey together.
+                        </p>
+                        <h3 class="font-serif text-2xl text-dustyrose mb-4">The Proposal</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Three years later, Michael surprised Sarah with a proposal at the same coffee shop where they first met. 
+                            Surrounded by fairy lights and their closest friends hidden nearby, it was the perfect beginning to their forever.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Details Section -->
+    <section id="details" class="py-20 bg-blush">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl md:text-5xl text-center text-gray-800 mb-12 fade-in">Wedding Details</h2>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Ceremony -->
+                    <div class="bg-white rounded-lg p-8 shadow-lg fade-in">
+                        <div class="text-center mb-6">
+                            <svg class="w-12 h-12 mx-auto text-dustyrose mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <h3 class="font-serif text-2xl text-gray-800 mb-2">Ceremony</h3>
+                        </div>
+                        <div class="space-y-3 text-center">
+                            <p class="text-gray-700"><strong>Date:</strong> October 15, 2025</p>
+                            <p class="text-gray-700"><strong>Time:</strong> 4:00 PM</p>
+                            <p class="text-gray-700"><strong>Venue:</strong> Rosewood Manor</p>
+                            <p class="text-gray-700"><strong>Address:</strong> 123 Garden Lane, Fairview, CA 94043</p>
+                            <a href="https://maps.google.com" class="inline-block mt-4 text-dustyrose hover:underline">View on Map</a>
+                        </div>
+                    </div>
+
+                    <!-- Reception -->
+                    <div class="bg-white rounded-lg p-8 shadow-lg fade-in">
+                        <div class="text-center mb-6">
+                            <svg class="w-12 h-12 mx-auto text-dustyrose mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                            </svg>
+                            <h3 class="font-serif text-2xl text-gray-800 mb-2">Reception</h3>
+                        </div>
+                        <div class="space-y-3 text-center">
+                            <p class="text-gray-700"><strong>Time:</strong> 6:00 PM - 11:00 PM</p>
+                            <p class="text-gray-700"><strong>Venue:</strong> Rosewood Manor Ballroom</p>
+                            <p class="text-gray-700"><strong>Dinner:</strong> Plated dinner service</p>
+                            <p class="text-gray-700"><strong>Dancing:</strong> DJ & live band</p>
+                            <p class="text-gray-700"><strong>Dress Code:</strong> Cocktail attire</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule -->
+                <div class="mt-12 bg-white rounded-lg p-8 shadow-lg fade-in">
+                    <h3 class="font-serif text-2xl text-center text-gray-800 mb-8">Wedding Day Schedule</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="font-bold text-dustyrose text-lg">3:30 PM</div>
+                            <div class="text-gray-700">Guest Arrival</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-bold text-dustyrose text-lg">4:00 PM</div>
+                            <div class="text-gray-700">Ceremony Begins</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-bold text-dustyrose text-lg">5:00 PM</div>
+                            <div class="text-gray-700">Cocktail Hour</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-bold text-dustyrose text-lg">6:00 PM</div>
+                            <div class="text-gray-700">Reception & Dinner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl md:text-5xl text-center text-gray-800 mb-12 fade-in">RSVP</h2>
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-blush rounded-lg p-8 shadow-lg fade-in">
+                    <p class="text-center text-gray-700 mb-8">
+                        We're so excited to celebrate with you! Please let us know if you'll be joining us by September 15, 2025.
+                    </p>
+                    <form id="rsvp-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" id="first-name" name="first-name" required 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dustyrose">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" id="last-name" name="last-name" required 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dustyrose">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dustyrose">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Will you be attending? *</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="attendance" value="yes" required class="text-dustyrose">
+                                    <span class="ml-2 text-gray-700">Yes, I'll be there!</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="attendance" value="no" required class="text-dustyrose">
+                                    <span class="ml-2 text-gray-700">Sorry, can't make it</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="guest-count-section" class="hidden">
+                            <label for="guest-count" class="block text-sm font-medium text-gray-700 mb-2">Number of Guests</label>
+                            <select id="guest-count" name="guest-count" 
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dustyrose">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+
+                        <div id="dietary-section" class="hidden">
+                            <label for="dietary" class="block text-sm font-medium text-gray-700 mb-2">Dietary Restrictions</label>
+                            <textarea id="dietary" name="dietary" rows="3" placeholder="Please let us know about any dietary restrictions or allergies..."
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dustyrose"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Special Message (Optional)</label>
+                            <textarea id="message" name="message" rows="3" placeholder="Share your excitement or a special message for the couple..."
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dustyrose"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full bg-dustyrose text-white py-3 px-6 rounded-md hover:bg-opacity-90 transition-all transform hover:scale-105 font-medium">
+                            Submit RSVP
+                        </button>
+                    </form>
+                    
+                    <div id="rsvp-success" class="hidden text-center mt-6">
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                            Thank you for your RSVP! We can't wait to celebrate with you.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registry Section -->
+    <section id="registry" class="py-20 bg-champagne">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl md:text-5xl text-center text-gray-800 mb-12 fade-in">Gift Registry</h2>
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <p class="text-lg text-gray-700 mb-12">
+                    Your presence at our wedding is the greatest gift of all. However, if you would like to honor us with a gift, 
+                    we've registered at the following stores for your convenience.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Home goods" class="w-20 h-20 mx-auto mb-4 rounded-full object-cover">
+                        <h3 class="font-serif text-xl text-gray-800 mb-4">Williams Sonoma</h3>
+                        <p class="text-gray-600 mb-4">Kitchen & dining essentials for our new home</p>
+                        <a href="#" class="inline-block bg-dustyrose text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-colors">
+                            View Registry
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Home decor" class="w-20 h-20 mx-auto mb-4 rounded-full object-cover">
+                        <h3 class="font-serif text-xl text-gray-800 mb-4">Crate & Barrel</h3>
+                        <p class="text-gray-600 mb-4">Home decor and furniture for our space</p>
+                        <a href="#" class="inline-block bg-dustyrose text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-colors">
+                            View Registry
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Travel" class="w-20 h-20 mx-auto mb-4 rounded-full object-cover">
+                        <h3 class="font-serif text-xl text-gray-800 mb-4">Honeymoon Fund</h3>
+                        <p class="text-gray-600 mb-4">Help us create memories on our honeymoon</p>
+                        <a href="#" class="inline-block bg-dustyrose text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-colors">
+                            Contribute
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl md:text-5xl text-center text-gray-800 mb-12 fade-in">Our Gallery</h2>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Engagement photo" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Couple photo" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Wedding rings" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Flowers" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Wedding venue" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Wedding cake" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Table setting" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                    <div class="gallery-item fade-in cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1591604466107-ec97de577aff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Dancing" class="w-full h-48 object-cover rounded-lg shadow-md hover:shadow-lg transition-all">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-blush">
+        <div class="container mx-auto px-4">
+            <h2 class="font-serif text-4xl md:text-5xl text-center text-gray-800 mb-12 fade-in">Contact & FAQ</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="fade-in">
+                        <h3 class="font-serif text-2xl text-dustyrose mb-6">Get in Touch</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <svg class="w-5 h-5 text-dustyrose mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-gray-800">Email</p>
+                                    <p class="text-gray-600">sarah.michael.wedding@email.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <svg class="w-5 h-5 text-dustyrose mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-gray-800">Phone</p>
+                                    <p class="text-gray-600">(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <svg class="w-5 h-5 text-dustyrose mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-gray-800">Wedding Venue</p>
+                                    <p class="text-gray-600">Rosewood Manor<br>123 Garden Lane<br>Fairview, CA 94043</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="fade-in">
+                        <h3 class="font-serif text-2xl text-dustyrose mb-6">Frequently Asked Questions</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-lg p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">What should I wear?</h4>
+                                <p class="text-gray-600 text-sm">Cocktail attire is requested. Think dressy but comfortable for dancing!</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Can I bring a plus one?</h4>
+                                <p class="text-gray-600 text-sm">Plus ones are indicated on your invitation. If you have questions, please contact us.</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Will there be parking?</h4>
+                                <p class="text-gray-600 text-sm">Yes! Free parking is available on-site at Rosewood Manor.</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Is the venue accessible?</h4>
+                                <p class="text-gray-600 text-sm">Yes, Rosewood Manor is fully wheelchair accessible.</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <h4 class="font-medium text-gray-800 mb-2">Will there be an open bar?</h4>
+                                <p class="text-gray-600 text-sm">We'll have a full bar with wine, beer, and signature cocktails throughout the reception.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="font-serif text-2xl text-dustyrose mb-4">Sarah & Michael</div>
+            <p class="text-gray-400 mb-4">October 15, 2025 • Rosewood Manor</p>
+            <p class="text-gray-400 text-sm">
+                Thank you for being part of our love story. We can't wait to celebrate with you!
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
